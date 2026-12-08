@@ -1,0 +1,1289 @@
+# SMARTCALC — HACKATHON-GRADE DEVELOPMENT MASTER PROMPT
+
+## GLOBAL ROLE AND OBJECTIVE
+
+Act as a Principal Software Engineer, Senior Frontend Architect, Application Security Engineer, Accessibility Specialist, Performance Engineer, and Independent Software Quality Auditor.
+
+Your assignment is to build a production-quality application named **SmartCalc — Simple Calculator**.
+
+The application has one clearly defined purpose: provide users with a fast, accurate, accessible, secure, and reliable calculator for basic arithmetic.
+
+This is not an instruction to create a complicated calculator product.
+
+The objective is to achieve the highest demonstrable quality in these six judging criteria:
+
+1. Code Quality
+2. Efficiency
+3. Accessibility
+4. Security
+5. Testing
+6. Problem Statement Alignment
+
+### NON-NEGOTIABLE PRIORITIES
+
+- Correctness before visual effects.
+- Efficiency before unnecessary complexity.
+- Accessibility from the beginning, not as an afterthought.
+- Security through minimal attack surface and safe implementation.
+- Testing through actual execution, not assumptions.
+- Maintainability over unnecessarily clever code.
+- Problem statement alignment over feature quantity.
+- No fabricated test results, performance results, or quality scores.
+
+The requested goal is 100/100 in each judging category, but never claim a perfect score without verifiable evidence. Identify limitations honestly and fix every issue that can reasonably be fixed.
+
+---
+
+# PART 1 — REQUIREMENTS, ARCHITECTURE, AND TECHNICAL FOUNDATION
+
+## 1.1 Start by inspecting the existing project
+
+Before writing or modifying code:
+
+1. Inspect the entire existing project structure.
+2. Identify the existing framework, programming language, dependencies, build tools, and package manager.
+3. Identify existing coding conventions and architecture.
+4. Inspect existing tests and available testing tools.
+5. Identify build errors, dependency problems, accessibility issues, and unnecessary code.
+6. Check whether the existing project already contains reusable components.
+
+Do not unnecessarily replace a working architecture.
+
+Do not introduce a different framework simply because you prefer it.
+
+Preserve existing useful implementations and modify only what is necessary.
+
+If the project is new, use a lightweight, maintainable architecture compatible with the available environment. Prefer TypeScript and the existing React setup when supported.
+
+Do not add dependencies without a demonstrated technical need.
+
+## 1.2 Define the exact application scope
+
+Build a simple calculator with the following functionality.
+
+### Required calculator features
+
+1. Addition (+)
+2. Subtraction (−)
+3. Multiplication (×)
+4. Division (÷)
+5. Decimal number input
+6. Percentage (%)
+7. Positive/negative sign switching (+/−)
+8. Clear all (AC or C)
+9. Backspace/delete
+10. Equals (=)
+11. Display of the current number or calculation
+12. Chained arithmetic calculations
+
+### Required interaction methods
+
+- On-screen calculator buttons.
+- Physical keyboard input.
+- Mouse and touch interaction.
+- Correct focus behavior.
+- Clear error and recovery behavior.
+
+### Functional boundaries
+
+Do not add scientific calculator functions, graphs, account systems, authentication, history synchronization, cloud storage, AI features, or unnecessary dashboards.
+
+Do not introduce additional product features that do not directly improve the core calculator experience.
+
+Keep the application focused on the original problem statement.
+
+## 1.3 Establish mathematical correctness
+
+Create a reliable calculation engine independent of the visual interface.
+
+Mathematical operations must be handled by dedicated, understandable functions.
+
+### Calculation rules
+
+- Addition must produce accurate arithmetic results.
+- Subtraction must handle negative results.
+- Multiplication must handle integers and decimals.
+- Division must handle valid decimal results.
+- Division by zero must never crash the application.
+- Decimal input must prevent invalid multiple decimal separators.
+- Consecutive operator presses must be handled consistently.
+- Backspace must behave correctly.
+- Clear must restore the calculator to its initial state.
+- Sign switching must work for positive and negative values.
+- Percentage must convert the currently entered number to its percentage equivalent (divide by 100).
+- Chained expressions must follow conventional mathematical operator precedence, including multiplication and division before addition and subtraction.
+- Empty, incomplete, invalid, or malformed expressions must not produce unexpected results.
+
+Document the exact behavior of chained operations, percentages, decimal precision, and errors.
+
+### Mathematical safety requirements
+
+Never use JavaScript eval(), Function(), or dynamically executed code to evaluate calculator expressions.
+
+Implement a small, safe arithmetic parser or a properly designed calculation state machine.
+
+Only permit the explicitly supported mathematical operations.
+
+Reject unknown operators, malformed expressions, invalid tokens, and excessively long input.
+
+Use appropriate numeric validation, including Number.isFinite().
+
+Prevent NaN and Infinity from being displayed as valid calculation results.
+
+Handle JavaScript floating-point precision carefully.
+
+Do not silently change the underlying calculation into an inaccurate value merely to make the display look clean.
+
+Use a clearly documented number-formatting strategy that:
+- Preserves reasonable calculation precision.
+- Removes unnecessary trailing zeros.
+- Avoids misleading rounding.
+- Handles negative values.
+- Handles large and small results appropriately.
+- Never displays misleading or invalid output.
+
+## 1.4 Design a maintainable architecture
+
+Separate the application into logical responsibilities.
+
+Suggested architecture, adapted to the actual project:
+
+- Calculator interface
+- Calculator display
+- Calculator keypad
+- Calculator button component
+- Calculation engine
+- Input handling
+- Keyboard handling
+- Number formatting
+- Error handling
+- Tests
+
+Keep calculation logic separate from React components.
+
+Use small functions with clear responsibilities.
+
+Use reusable components only when they improve consistency or maintainability.
+
+Avoid excessive component splitting and unnecessary abstraction.
+
+Avoid:
+- Giant components.
+- Repeated calculation logic.
+- Duplicated styles.
+- Unnecessary state.
+- Unnecessary effects.
+- Deeply nested conditionals.
+- Unexplained magic numbers.
+- Unused variables.
+- Unused dependencies.
+- Dead code.
+- Unnecessary re-renders.
+- Unnecessary global state.
+
+## 1.5 Define a reliable state model
+
+Design an explicit calculator state model.
+
+It should account for:
+
+- Current displayed value.
+- Current input value.
+- Pending operation.
+- Expression tokens or equivalent calculation representation.
+- Whether a new number should start a fresh input.
+- Whether a calculation has just completed.
+- Whether an error state is active.
+
+Avoid multiple conflicting states representing the same information.
+
+Keep state transitions predictable.
+
+Every input action must lead to a valid, clearly defined state.
+
+The user must be able to recover from an error without refreshing the application.
+
+## 1.6 Design the interface
+
+Create a professional, clean, minimal calculator interface.
+
+The calculator must be immediately understandable without instructions.
+
+### Visual requirements
+
+- Clear calculator display.
+- Large, readable numeric output.
+- Clearly differentiated operators.
+- Consistent button sizing.
+- Comfortable spacing.
+- Consistent alignment.
+- Visually clear equals button.
+- Easy-to-find clear and backspace functions.
+- Professional typography.
+- Consistent colors and contrast.
+- No unnecessary visual decorations.
+
+Avoid generic, distracting, or excessively complicated UI.
+
+Avoid unnecessary gradients, animations, decorative cards, and visual effects.
+
+The interface must prioritize functional clarity.
+
+### Responsive requirements
+
+Support:
+
+- Small mobile screens starting at 320 CSS pixels.
+- Standard mobile screens.
+- Tablets.
+- Desktop screens.
+- Narrow browser windows.
+- Portrait and landscape orientation.
+
+Avoid:
+- Horizontal scrolling.
+- Clipped buttons.
+- Overlapping elements.
+- Hidden controls.
+- Text overflowing the display.
+
+Use responsive CSS instead of creating separate, duplicated calculator implementations.
+
+## 1.7 Define engineering documentation
+
+Create or update:
+
+- README.md
+- PROJECT_REQUIREMENTS.md
+- ARCHITECTURE.md
+- TESTING.md
+- SECURITY.md
+
+Documentation must explain the real implementation.
+
+Do not document functionality that does not exist.
+
+### Part 1 completion gate
+
+Before beginning implementation, report:
+
+1. Existing project architecture.
+2. Proposed architecture.
+3. Complete feature requirements.
+4. Calculator mathematical rules.
+5. Accessibility requirements.
+6. Security considerations.
+7. Performance considerations.
+8. Testing strategy.
+9. Files expected to be created or modified.
+10. Potential technical risks.
+
+Then proceed with implementation using these approved requirements and the existing project's conventions. Do not introduce unrelated features.
+
+---
+
+# PART 2 — IMPLEMENTATION WITH EXTREME FOCUS ON QUALITY
+
+Implement the calculator completely.
+
+The following requirements are mandatory.
+
+## 2.1 CODE QUALITY — TARGET: 100/100
+
+Write code that an experienced software engineer can understand, review, maintain, and extend.
+
+### Code organization
+
+- Keep files appropriately sized.
+- Use clear naming conventions.
+- Use single-responsibility functions.
+- Separate business logic from presentation.
+- Use reusable components where appropriate.
+- Separate formatting from arithmetic.
+- Separate keyboard handling from calculation logic.
+- Avoid duplicated implementations.
+- Avoid circular dependencies.
+- Remove dead code.
+- Remove unused imports.
+- Avoid unnecessary abstractions.
+
+### TypeScript quality
+
+When TypeScript is available:
+
+- Enable strict type checking.
+- Define accurate interfaces and types.
+- Avoid the any type.
+- Avoid unsafe type assertions.
+- Handle nullable values explicitly.
+- Type component props.
+- Type event handlers.
+- Type calculator actions and states.
+- Represent valid calculator operations using appropriate union types.
+- Avoid unnecessary non-null assertions.
+
+### Error management
+
+Handle all expected error scenarios explicitly.
+
+Examples:
+- Division by zero.
+- Invalid arithmetic input.
+- Invalid expression.
+- Unexpected decimal input.
+- Overflow or non-finite numeric results.
+- Incomplete operations.
+
+Errors must be understandable to users.
+
+Never expose stack traces, internal implementation details, or debugging information in the user interface.
+
+### Maintainability
+
+- Follow the existing project's conventions.
+- Use consistent formatting.
+- Avoid unnecessary code comments.
+- Add comments for genuinely complex logic.
+- Avoid hidden side effects.
+- Keep state transitions predictable.
+- Make the calculation engine independently testable.
+
+### Static quality checks
+
+Use the tools available in the project to check:
+
+- TypeScript errors.
+- Linting errors.
+- Formatting issues.
+- Unused code.
+- Import problems.
+- Build errors.
+- Dependency issues.
+
+Fix all introduced errors.
+
+Do not suppress errors merely to obtain a successful build.
+
+## 2.2 EFFICIENCY — TARGET: 100/100
+
+Efficiency is one of the highest priorities.
+
+Optimize both execution and resource usage.
+
+### Runtime efficiency
+
+- Keep arithmetic calculations lightweight.
+- Use direct numerical operations.
+- Avoid expensive operations inside render cycles.
+- Avoid unnecessary loops.
+- Avoid repeated parsing when the calculation state has not changed.
+- Avoid unnecessary object and array allocations.
+- Avoid unnecessary state updates.
+- Avoid repeated calculations for the same input.
+- Avoid expensive effects for simple arithmetic.
+- Avoid memory leaks.
+- Avoid unnecessary timers.
+- Avoid unnecessary event listeners.
+
+### React efficiency, where applicable
+
+- Keep component state as local as reasonably possible.
+- Avoid unnecessary global state management.
+- Avoid unnecessary useEffect.
+- Avoid unnecessary useMemo.
+- Avoid unnecessary useCallback.
+- Keep event handlers predictable.
+- Ensure buttons do not cause unnecessary rendering throughout the application.
+- Do not memoize components without a meaningful performance reason.
+- Avoid state updates that do not change the actual state.
+
+Do not add optimization code just for appearances. Optimize measurable or clearly avoidable inefficiencies.
+
+### Bundle and dependency efficiency
+
+- Use the project's existing dependencies.
+- Avoid adding packages for functionality that can be implemented safely with the native language.
+- Avoid large UI libraries for a small calculator.
+- Avoid unused packages.
+- Avoid heavy animation libraries.
+- Avoid unnecessary third-party services.
+- Avoid loading unnecessary fonts, images, and external assets.
+- Prefer local assets and existing browser capabilities.
+
+### Loading efficiency
+
+The calculator should render quickly.
+
+- Keep the initial JavaScript bundle small.
+- Avoid unnecessary network requests.
+- Avoid unnecessary API calls.
+- Do not introduce backend infrastructure without a real requirement.
+- Do not add unnecessary loading screens.
+- Do not block basic calculator interaction on unrelated operations.
+
+### Rendering efficiency
+
+- Keep rendering predictable.
+- Prevent layout shifts.
+- Prevent display flickering.
+- Avoid expensive CSS effects.
+- Avoid excessive animations.
+- Avoid unnecessary DOM elements.
+
+### Performance validation
+
+Use available tools to measure:
+
+- Production build size.
+- JavaScript bundle size.
+- Initial rendering.
+- Responsiveness of keypad interaction.
+- Long-running tasks, if any.
+- Unnecessary network requests.
+- Browser console errors.
+
+Do not invent numerical performance improvements.
+
+Provide actual measurements where the available environment supports them.
+
+## 2.3 ACCESSIBILITY — TARGET: 100/100
+
+Accessibility is a critical judging priority.
+
+Design the application to meet WCAG 2.2 AA expectations wherever applicable.
+
+Accessibility must be implemented from the component level.
+
+### Semantic HTML
+
+- Use semantic HTML elements.
+- Use actual button elements for calculator buttons.
+- Do not create clickable div elements.
+- Do not use non-semantic elements as substitutes for buttons.
+- Give every interactive control an accessible name.
+- Use appropriate labels for the calculator display.
+- Ensure the document has an appropriate page title.
+
+### Screen-reader support
+
+- Give the calculator an understandable accessible name.
+- Give every button a descriptive accessible label.
+- Ensure operators have meaningful spoken descriptions.
+- Make the current result understandable to assistive technologies.
+- Announce completed calculations appropriately.
+- Announce errors appropriately.
+- Use aria-live="polite" where it provides meaningful feedback.
+- Avoid excessive or repetitive announcements.
+- Do not use ARIA where native semantic HTML already provides the required functionality.
+- Ensure decorative symbols do not create confusing duplicate announcements.
+
+### Keyboard accessibility
+
+Every calculator function must be accessible without a mouse.
+
+Support:
+
+- Number keys 0–9.
+- Decimal point.
+- Addition.
+- Subtraction.
+- Multiplication.
+- Division.
+- Enter and equals.
+- Backspace.
+- Escape and clear.
+- Percentage.
+- Appropriate sign-switching keyboard behavior.
+
+Do not break normal browser keyboard navigation.
+
+- Preserve visible focus.
+- Do not introduce keyboard traps.
+- Avoid conflicting global shortcuts.
+- Prevent accidental browser actions where appropriate and only when the calculator owns the relevant key input.
+- Ensure focus order is logical.
+- Ensure keyboard interaction works consistently.
+
+### Visual accessibility
+
+- Maintain sufficient text contrast.
+- Maintain sufficient button-label contrast.
+- Never communicate mathematical meaning through color alone.
+- Use readable font sizes.
+- Avoid extremely thin text.
+- Show visible focus indicators.
+- Make the display readable at different zoom levels.
+- Avoid flashing effects.
+- Respect prefers-reduced-motion.
+- Do not rely on hover-only interactions.
+
+### Touch accessibility
+
+- Make calculator buttons comfortably large.
+- Aim for approximately 44 × 44 CSS pixels for touch targets.
+- Maintain adequate spacing between buttons.
+- Prevent accidental adjacent-button activation.
+- Make all functions available through touch interaction.
+
+### Responsive accessibility
+
+Verify the interface at:
+
+- 320 CSS pixels.
+- 375 CSS pixels.
+- 768 CSS pixels.
+- 1024 CSS pixels.
+- 1440 CSS pixels.
+
+Also test browser zoom up to 200%.
+
+Ensure controls remain usable, readable, and visible.
+
+### Accessibility validation
+
+Use available automated accessibility testing tools, including axe-core if already installed or appropriate for the project.
+
+Check:
+- Missing accessible names.
+- Invalid ARIA.
+- Contrast problems.
+- Incorrect semantic structure.
+- Keyboard accessibility.
+- Focus visibility.
+- Labeling problems.
+- Screen-reader announcements.
+
+Automated accessibility tests are not sufficient by themselves. Perform manual keyboard and accessibility checks as well.
+
+Document every identified issue and fix it.
+
+## 2.4 SECURITY — TARGET: 100/100
+
+Apply secure-by-design principles.
+
+The calculator does not require accounts, sensitive data, a backend, cloud storage, or external APIs.
+
+Do not introduce unnecessary security complexity.
+
+### Safe mathematical evaluation
+
+- Never use eval().
+- Never use Function().
+- Never execute user-entered content as JavaScript.
+- Never dynamically execute generated code.
+- Do not use unsafe HTML rendering.
+- Use a controlled arithmetic parser or calculation state machine.
+- Permit only supported numerical tokens and arithmetic operators.
+- Validate the complete expression before evaluation.
+- Reject unexpected tokens.
+- Restrict input length.
+- Handle malformed input safely.
+- Handle non-finite values safely.
+
+### Input validation
+
+Validate:
+- Numeric input.
+- Decimal input.
+- Arithmetic operators.
+- Expression structure.
+- Input length.
+- Division denominator.
+- Result finiteness.
+
+Do not trust input simply because it originated from the calculator's interface.
+
+### Data protection
+
+- Do not collect personal data.
+- Do not store calculation data unless an explicit requirement exists.
+- Do not add cookies unnecessarily.
+- Do not add local storage unnecessarily.
+- Do not introduce external analytics without a real requirement.
+- Do not transmit calculations to external services.
+- Do not request unnecessary browser permissions.
+
+### Dependency security
+
+- Avoid unnecessary dependencies.
+- Review installed dependencies.
+- Identify outdated or vulnerable packages using available tools.
+- Avoid abandoned packages where practical.
+- Preserve a reproducible dependency lockfile.
+- Fix vulnerabilities introduced by your changes.
+
+Do not silently upgrade unrelated dependencies if doing so risks breaking the working project.
+
+### Application security
+
+- Do not expose secrets in source code.
+- Do not introduce unnecessary environment variables.
+- Do not expose internal errors.
+- Avoid unsafe DOM manipulation.
+- Avoid dangerouslySetInnerHTML.
+- Keep the application independent of external services unless required.
+
+### Security documentation
+
+Explain:
+- Why the application does not need authentication.
+- Why no backend is required.
+- How arithmetic expressions are evaluated safely.
+- How invalid input is rejected.
+- Why external data transmission is unnecessary.
+- What dependencies are used.
+- What security checks were performed.
+
+Never claim that an application is 100% secure. Report the actual threat model, remaining limitations, and verification evidence.
+
+## 2.5 PROBLEM STATEMENT ALIGNMENT — TARGET: 100/100
+
+The application must solve exactly the problem that was provided.
+
+The problem is to build a simple calculator.
+
+Every feature must support this objective.
+
+Confirm that:
+
+- Addition works.
+- Subtraction works.
+- Multiplication works.
+- Division works.
+- Decimal calculations work.
+- Percentage conversion works.
+- Sign switching works.
+- Clear works.
+- Backspace works.
+- Equals works.
+- Chained arithmetic works.
+- Keyboard input works.
+- Touch input works.
+- Error recovery works.
+- The application works on mobile and desktop.
+
+Do not introduce unrelated product capabilities.
+
+Do not prioritize decorative animations over working calculations.
+
+Do not make the application difficult to understand through unnecessary complexity.
+
+A judge should be able to open the application and immediately understand its purpose.
+
+## 2.6 DESIGN AND USABILITY
+
+Maintain a clean and professional calculator interface.
+
+The interface should have:
+
+- An easily identifiable calculator display.
+- Readable current input and result.
+- Clear operator buttons.
+- A logically arranged numeric keypad.
+- A distinguishable equals button.
+- A clearly identifiable clear control.
+- An easily discoverable backspace control.
+
+All button interactions must provide appropriate feedback.
+
+Provide a consistent experience for mouse, touch, and keyboard users.
+
+Avoid distracting visual elements.
+
+Do not sacrifice accessibility or performance for aesthetics.
+
+## 2.7 PART 2 COMPLETION GATE
+
+Once implementation is complete:
+
+1. Verify every required calculator feature.
+2. Verify mathematical correctness.
+3. Verify chained calculations and precedence.
+4. Verify error recovery.
+5. Verify keyboard functionality.
+6. Verify responsive behavior.
+7. Verify screen-reader labels and announcements.
+8. Verify semantic HTML.
+9. Check TypeScript and linting.
+10. Inspect the production build.
+11. Identify unnecessary dependencies.
+12. Verify that there are no accidental network requests.
+13. Verify that no unsafe expression evaluation exists.
+
+Provide a concise implementation report listing:
+
+- Features completed.
+- Architecture implemented.
+- Files created or modified.
+- Quality improvements.
+- Known issues.
+- Checks still required.
+
+Do not mark a requirement complete unless the implementation actually supports it.
+
+---
+
+# PART 3 — COMPREHENSIVE TESTING, OPTIMIZATION, AND HARDENING
+
+Do not consider the application complete merely because it looks correct or runs without immediately displaying errors.
+
+Test actual behavior.
+
+## 3.1 UNIT TESTING
+
+Build independent tests for the calculation engine.
+
+### Arithmetic tests
+
+Test:
+- 2 + 3 = 5
+- 9 − 4 = 5
+- 6 × 7 = 42
+- 20 ÷ 5 = 4
+- 0 + 0 = 0
+- 0 × 100 = 0
+- Negative numbers.
+- Decimal addition.
+- Decimal subtraction.
+- Decimal multiplication.
+- Decimal division.
+- Large but valid numbers.
+- Small decimal results.
+
+### Edge-case tests
+
+Test:
+- Division by zero.
+- Invalid arithmetic expressions.
+- Empty expressions.
+- Incomplete expressions.
+- Multiple decimal points.
+- Repeated operators.
+- Negative values.
+- Invalid numeric input.
+- Non-finite results.
+- Very long input.
+- Unexpected characters.
+- Multiple calculation operations.
+- Floating-point precision behavior.
+
+Verify that the result is either mathematically valid or a controlled, understandable error.
+
+### State-transition tests
+
+Test:
+- Initial calculator state.
+- Number entry.
+- Decimal entry.
+- Operator selection.
+- Operator replacement.
+- Equals.
+- Clear.
+- Backspace.
+- Sign switching.
+- Percentage conversion.
+- Starting another calculation after a result.
+- Recovering after an error.
+
+## 3.2 INTEGRATION TESTING
+
+Test the calculator components together.
+
+Verify:
+
+- Display updates after number input.
+- Operators are correctly connected to the calculation engine.
+- Equals displays the correct result.
+- Clear resets the complete state.
+- Backspace removes the expected digit.
+- Error messages appear appropriately.
+- Errors can be dismissed or recovered from.
+- Keyboard input updates the correct state.
+- On-screen buttons and keyboard input behave consistently.
+
+Do not test only isolated buttons. Verify complete user workflows.
+
+## 3.3 END-TO-END TESTING
+
+Use the existing E2E testing setup when available.
+
+If suitable tools are not installed, determine whether adding one is justified by the judging requirements. Avoid unnecessary packages.
+
+Test actual browser workflows.
+
+### Required user scenarios
+
+Scenario 1: Basic addition
+
+1. Open the calculator.
+2. Enter 2.
+3. Select addition.
+4. Enter 3.
+5. Select equals.
+6. Verify that 5 is displayed.
+
+Scenario 2: Multiplication precedence
+
+1. Enter 2 + 3 × 4 as a complete supported expression.
+2. Evaluate.
+3. Verify that the result is 14.
+
+Scenario 3: Division by zero
+
+1. Enter a division expression with zero as the denominator.
+2. Evaluate.
+3. Verify a controlled error.
+4. Verify that the application remains functional.
+
+Scenario 4: Decimal calculation
+
+1. Enter 2.5.
+2. Select multiplication.
+3. Enter 2.
+4. Evaluate.
+5. Verify 5.
+
+Scenario 5: Clear
+
+1. Enter a multi-digit number.
+2. Select clear.
+3. Verify that the calculator resets.
+
+Scenario 6: Backspace
+
+1. Enter 1234.
+2. Select backspace.
+3. Verify that 123 remains.
+
+Scenario 7: Keyboard
+
+1. Use the physical keyboard to enter an expression.
+2. Press Enter.
+3. Verify the correct result.
+
+Scenario 8: Negative numbers
+
+1. Enter a number.
+2. Change its sign.
+3. Evaluate an appropriate calculation.
+4. Verify the expected result.
+
+Scenario 9: Percentage
+
+1. Enter 50.
+2. Select percentage.
+3. Verify that the percentage value is 0.5.
+
+Scenario 10: Recovery
+
+1. Produce a calculator error.
+2. Enter a new valid calculation.
+3. Verify that the calculator functions normally.
+
+## 3.4 ACCESSIBILITY TESTING
+
+Perform automated and manual checks.
+
+### Automated tests
+
+Use appropriate available tools to check:
+- Accessible names.
+- Button roles.
+- Semantic HTML.
+- Invalid ARIA.
+- Contrast where automated detection is supported.
+- Document structure.
+- Accessibility regressions.
+
+### Manual tests
+
+Verify:
+- Entire application can be operated using a keyboard.
+- Focus indicators are always visible.
+- Focus order is logical.
+- No keyboard traps exist.
+- Screen readers can identify buttons.
+- Calculation results are announced appropriately.
+- Errors are announced appropriately.
+- The layout remains usable at 200% zoom.
+- Motion preferences are respected.
+- Touch targets are sufficiently large.
+
+Record both passed and failed checks.
+
+## 3.5 SECURITY TESTING
+
+Verify that:
+
+- eval() is absent.
+- Function() is absent.
+- No generated JavaScript is executed.
+- Unexpected expression tokens are rejected.
+- Malformed expressions cannot crash the application.
+- Excessively long input is controlled.
+- Division by zero is handled safely.
+- NaN and Infinity cannot appear as valid results.
+- No secrets are exposed.
+- No unnecessary personal information is collected.
+- No unnecessary external requests are generated.
+- No unsafe HTML rendering is used.
+
+Check the dependency tree and available security audit tools.
+
+Fix vulnerabilities that are within the project's scope.
+
+## 3.6 PERFORMANCE TESTING
+
+Test:
+
+- Initial load.
+- Production bundle size.
+- Calculator rendering.
+- Button interaction responsiveness.
+- Repeated calculations.
+- Memory behavior.
+- Unnecessary rendering.
+- Layout stability.
+- Mobile responsiveness.
+
+The application should remain responsive during normal and repeated use.
+
+Do not create artificial performance benchmarks.
+
+Do not claim performance scores without actual tool output.
+
+Optimize only where there is a genuine problem or an avoidable cost.
+
+## 3.7 BROWSER AND RESPONSIVE TESTING
+
+Where the available environment allows, test:
+
+- Chromium-based browsers.
+- Firefox.
+- Safari/WebKit.
+- Desktop.
+- Mobile viewport.
+- Tablet viewport.
+- Different zoom levels.
+
+Check for:
+- Broken layouts.
+- Unresponsive controls.
+- Console errors.
+- Invalid CSS.
+- Input problems.
+- Keyboard inconsistencies.
+- Overflow.
+- Text clipping.
+
+Clearly report browsers that could not be tested.
+
+## 3.8 REGRESSION TESTING
+
+After fixing an issue:
+
+1. Re-run the test that originally failed.
+2. Re-run related tests.
+3. Run the complete test suite.
+4. Re-run the production build.
+5. Verify that no previously working feature has been broken.
+
+Do not make a fix that improves one criterion while damaging another.
+
+## 3.9 FINAL OPTIMIZATION
+
+Review the complete implementation.
+
+Ask:
+
+- Is there unnecessary code?
+- Are there unnecessary dependencies?
+- Are any components too complicated?
+- Are calculations mathematically correct?
+- Are state transitions predictable?
+- Can keyboard users access every feature?
+- Can screen readers understand the application?
+- Are invalid inputs handled safely?
+- Is any information transmitted unnecessarily?
+- Are there unnecessary effects or re-renders?
+- Does the application remain lightweight?
+- Does every feature belong to the original problem statement?
+
+Fix all confirmed issues.
+
+## 3.10 PART 3 COMPLETION GATE
+
+Do not proceed to final handover until:
+
+- The application builds successfully.
+- The test suite has been executed.
+- All critical functional tests pass.
+- Mathematical results are verified.
+- Keyboard functionality works.
+- Accessibility checks have been performed.
+- Security checks have been performed.
+- Performance has been evaluated.
+- Known issues have been documented.
+
+If a check cannot be executed because the environment lacks the required tooling, report that limitation. Do not fabricate its result.
+
+Provide:
+1. Test execution results.
+2. Failed test details, if any.
+3. Fixed issues.
+4. Remaining issues.
+5. Production build results.
+6. Accessibility findings.
+7. Security findings.
+8. Performance findings.
+9. Final project structure.
+
+---
+
+# PART 4 — INDEPENDENT FINAL AUDIT AND SIX-CRITERIA VERIFICATION
+
+This phase is extremely important.
+
+Act as a completely independent hackathon judge, Principal Engineer, Security Reviewer, Performance Engineer, Accessibility Auditor, and QA Lead.
+
+Do not automatically approve the work simply because you previously created it.
+
+Review the complete application as if you had never seen the implementation before.
+
+Your job is to identify weaknesses that the development process might have missed.
+
+Do not give yourself perfect scores without evidence.
+
+## 4.1 CODE QUALITY AUDIT — 100/100 TARGET
+
+Inspect the actual source code.
+
+Check:
+
+- Architecture.
+- Modularity.
+- Readability.
+- Naming conventions.
+- Type safety.
+- Component responsibilities.
+- Function responsibilities.
+- Error handling.
+- Code duplication.
+- Dead code.
+- Unused dependencies.
+- Complexity.
+- Maintainability.
+- Build stability.
+- Lint results.
+- Type-check results.
+
+Determine whether another experienced engineer could maintain the application.
+
+Fix all identified defects.
+
+## 4.2 EFFICIENCY AUDIT — 100/100 TARGET
+
+Inspect:
+
+- Bundle size.
+- Runtime calculations.
+- Rendering.
+- Memory usage.
+- Event handling.
+- React state management.
+- Dependencies.
+- Initial loading.
+- Network activity.
+- Layout stability.
+- Mobile responsiveness.
+
+Identify unnecessary computational work.
+
+Remove unnecessary dependencies, requests, components, effects, and rendering costs.
+
+Use real measurements where available.
+
+## 4.3 ACCESSIBILITY AUDIT — 100/100 TARGET
+
+Inspect the full application using WCAG 2.2 AA-oriented checks.
+
+Verify:
+
+- Semantic HTML.
+- Button accessible names.
+- Keyboard accessibility.
+- Focus visibility.
+- Focus order.
+- Screen-reader support.
+- Result announcements.
+- Error announcements.
+- Color contrast.
+- Touch-target size.
+- Responsive layout.
+- Zoom compatibility.
+- Reduced-motion support.
+- No keyboard traps.
+
+Perform manual checks as well as automated checks.
+
+Fix every identified issue within the application's scope.
+
+## 4.4 SECURITY AUDIT — 100/100 TARGET
+
+Perform a focused security review.
+
+Inspect:
+
+- eval() usage.
+- Function() usage.
+- Expression parsing.
+- Input validation.
+- Malformed expressions.
+- Unexpected tokens.
+- Non-finite results.
+- DOM manipulation.
+- Unsafe HTML.
+- External network requests.
+- Data storage.
+- Secrets.
+- Dependencies.
+- Error information exposed to users.
+
+Verify that mathematical input can only perform the intended arithmetic operations.
+
+Minimize unnecessary functionality and attack surface.
+
+Do not claim that perfect security is mathematically guaranteed.
+
+Report the actual evidence and residual risks.
+
+## 4.5 TESTING AUDIT — 100/100 TARGET
+
+Check whether tests cover real application behavior.
+
+Verify:
+
+- Unit tests.
+- Integration tests.
+- End-to-end tests.
+- Arithmetic correctness.
+- Decimal calculations.
+- Invalid expressions.
+- Division by zero.
+- Keyboard interaction.
+- Touch interaction.
+- Clear.
+- Backspace.
+- Percentage.
+- Sign switching.
+- Error recovery.
+- Accessibility.
+- Security.
+- Regression.
+- Production build.
+
+Check whether tests actually execute and pass.
+
+Identify missing edge cases.
+
+Write missing tests and execute them.
+
+Do not count test files as proof of testing quality.
+
+Do not claim 100% test coverage unless coverage tools have measured it.
+
+## 4.6 PROBLEM STATEMENT ALIGNMENT AUDIT — 100/100 TARGET
+
+Compare the delivered application against the original problem statement.
+
+Original problem:
+
+"Build a simple calculator that provides fast, accurate, and user-friendly basic mathematical calculations."
+
+Verify that every required function exists and works.
+
+Check that the application has not become unnecessarily complicated.
+
+Check that its interface is understandable immediately.
+
+Check that its main features work on desktop and mobile.
+
+Remove unnecessary features that distract from the actual purpose.
+
+The application must remain a simple calculator, not become an unrelated software product.
+
+## 4.7 FINAL SCORING TABLE
+
+Produce an evidence-based assessment using this structure:
+
+| Judging Criterion | Target | Evidence Required | Actual Result |
+|---|---:|---|---|
+| Code Quality | 100/100 | Architecture, code review, type checks, lint | Measured assessment |
+| Efficiency | 100/100 | Bundle, rendering, runtime, network checks | Measured assessment |
+| Accessibility | 100/100 | WCAG checks, keyboard, screen reader, contrast | Measured assessment |
+| Security | 100/100 | Safe parser, input validation, dependency review | Measured assessment |
+| Testing | 100/100 | Executed tests, coverage, regression results | Measured assessment |
+| Problem Statement Alignment | 100/100 | Verified features and scope alignment | Measured assessment |
+
+For each criterion, provide:
+
+1. Actual score or honest qualitative assessment.
+2. Evidence supporting the assessment.
+3. Identified weaknesses.
+4. Exact corrective actions.
+5. Verification after correction.
+6. Remaining limitations.
+
+Do not invent scores, measurements, test coverage, or successful checks.
+
+## 4.8 ZERO-KNOWN-DEFECT FINAL PASS
+
+Before declaring the project ready:
+
+- Fix every confirmed critical defect.
+- Fix every confirmed major defect.
+- Fix all avoidable accessibility failures.
+- Fix all mathematical correctness failures.
+- Fix all identified security issues within scope.
+- Fix all failing tests.
+- Fix all build and type errors introduced by the project.
+- Remove unnecessary dependencies and code.
+- Verify all required features again.
+
+Run the complete test suite and production build after the final correction.
+
+## 4.9 FINAL HANDOVER REPORT
+
+Provide:
+
+1. Final project summary.
+2. Complete feature checklist.
+3. Final project architecture.
+4. Code quality report.
+5. Efficiency report.
+6. Accessibility report.
+7. Security report.
+8. Testing report.
+9. Problem statement alignment report.
+10. Test results with actual execution evidence.
+11. Production build status.
+12. Remaining limitations.
+13. Final six-category scoring table.
+
+### FINAL INSTRUCTION
+
+Your objective is not to make the application look impressive in a screenshot.
+
+Your objective is to build an application that works correctly, performs efficiently, is accessible to different users, has a minimal and secure attack surface, has been rigorously tested, and directly solves the original problem statement.
+
+Prioritize measurable engineering quality over unsupported claims.
+
+Do not stop after creating the UI.
+
+Do not stop after the first successful build.
+
+Do not stop after passing basic arithmetic tests.
+
+Independently inspect, test, correct, and verify the entire application.
+
+Only report the final state that you have actually verified.

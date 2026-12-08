@@ -1,0 +1,6 @@
+{
+  "name": "SmartCalc — Simple Calculator",
+  "description": "A fast, accurate, accessible, and secure simple calculator for basic arithmetic with operator precedence and full keyboard support.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
